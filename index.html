@@ -9,650 +9,1292 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
+        /* =====================================================================
+           DESIGN TOKENS & CUSTOM STYLES (TEMA HIJAU & PUTIH)
+           ===================================================================== */
         :root {
-            --primary-green: #198754;
-            --dark-green: #146c43;
-            --light-green: #e8f5e9;
+            --leleku-green: #198754;
+            --leleku-green-dark: #146c43;
+            --leleku-green-soft: #e8f5e9;
+            --leleku-text: #1f2937;
+            --leleku-muted: #6b7280;
+            --leleku-bg: #f8fafc;
         }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--leleku-bg);
+            color: var(--leleku-text);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            margin: 0;
         }
+
+        main {
+            flex: 1;
+        }
+
+        /* Navbar */
         .navbar-leleku {
             background-color: #ffffff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
         }
+
         .navbar-brand {
             font-weight: 800;
-            color: var(--primary-green) !important;
+            color: var(--leleku-green) !important;
             font-size: 1.5rem;
+            letter-spacing: 0.4px;
         }
+
         .nav-link {
             font-weight: 500;
-            color: #495057 !important;
+            color: #4b5563 !important;
+            padding: 0.5rem 0.9rem !important;
+            border-radius: 8px;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary-green) !important;
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--leleku-green) !important;
+            background-color: var(--leleku-green-soft);
             font-weight: 700;
         }
+
+        /* Hero Banner */
         .hero-banner {
-            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--leleku-green-dark) 0%, var(--leleku-green) 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 3rem 2.25rem;
+            box-shadow: 0 14px 30px rgba(25, 135, 84, 0.18);
+        }
+
+        /* Cards & Product Grid */
+        .modern-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
             border-radius: 16px;
-            padding: 3rem 2rem;
-            box-shadow: 0 10px 25px rgba(25, 135, 84, 0.2);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
         }
+
         .product-card {
-            border: none;
-            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
             overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            background: #fff;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
+
         .product-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+            border-color: #bbf7d0;
         }
-        .product-img-wrapper {
-            height: 170px;
-            background: linear-gradient(135deg, #e8f5e9 0%, #d1e7dd 100%);
+
+        .product-thumb {
+            height: 175px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            color: var(--leleku-green);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: var(--primary-green);
-            overflow: hidden;
+            position: relative;
         }
-        .product-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .price-tag {
-            color: var(--primary-green);
-            font-weight: 700;
+
+        .price-text {
+            color: var(--leleku-green);
+            font-weight: 800;
             font-size: 1.15rem;
         }
-        .section-badge {
-            background-color: var(--light-green);
-            color: var(--dark-green);
-            font-weight: 700;
-            border-radius: 50px;
-            padding: 0.35rem 0.9rem;
-            font-size: 0.8rem;
-            display: inline-block;
+
+        .badge-soft-green {
+            background-color: var(--leleku-green-soft);
+            color: var(--leleku-green-dark);
+            font-weight: 600;
         }
-        .info-box-card {
-            border: 1px solid #e9ecef;
-            border-radius: 14px;
-            background: #ffffff;
-            transition: all 0.25s ease;
-        }
-        .info-box-card:hover {
-            border-color: var(--primary-green);
-            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.08);
-        }
+
+        /* Footer */
         .footer-leleku {
             background-color: #14532d;
             color: #e2e8f0;
-            margin-top: auto;
+        }
+
+        .footer-leleku a {
+            color: #d1fae5;
+            text-decoration: none;
+        }
+
+        .footer-leleku a:hover {
+            color: #ffffff;
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-leleku sticky-top py-3">
-    <div class="container">
-        <a class="navbar-brand d-flex align-items-center" href="#" onclick="showPage('beranda')">
-            <i class="bi bi-water me-2 fs-3"></i> LELEKU
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav mx-auto" id="mainMenu">
-                <li class="nav-item"><a class="nav-link active" onclick="showPage('beranda', this)">Beranda</a></li>
-                <li class="nav-item"><a class="nav-link" onclick="showPage('produk', this)">Produk</a></li>
-                <li class="nav-item"><a class="nav-link" onclick="showPage('tentang', this)">Tentang Kami</a></li>
-                <li class="nav-item"><a class="nav-link" onclick="showPage('kontak', this)">Kontak</a></li>
-            </ul>
+    <!-- Navigasi Utama -->
+    <nav class="navbar navbar-expand-lg navbar-leleku sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#beranda" onclick="navigateTo('beranda')">
+                <i class="bi bi-water me-2 fs-3"></i> LELEKU
+            </a>
 
-            <div class="d-flex align-items-center gap-2" id="navActions"></div>
-        </div>
-    </div>
-</nav>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#lelekuNavbar" aria-controls="lelekuNavbar" aria-expanded="false" aria-label="Toggle navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-<!-- Konten Dinamis -->
-<main class="container py-4" id="appContainer"></main>
-
-<!-- Modal Detail / Beli Produk -->
-<div class="modal fade" id="beliModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header bg-success text-white">
-                <h5 class="modal-title fw-bold" id="modalNamaProduk">Beli Ikan Lele</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-4">
-                <p class="text-muted small mb-2" id="modalDeskripsi"></p>
-                <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mb-3">
-                    <span>Harga per Kg:</span>
-                    <strong class="text-success fs-5" id="modalHargaKg">Rp 0</strong>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Jumlah Pembelian (Kg)</label>
-                    <input type="number" id="inputJumlahKg" step="0.5" min="0.5" value="1" class="form-control form-control-lg" oninput="hitungSubtotalModal()">
-                    <small class="text-muted">Stok tersedia: <span id="modalStok">0</span> kg</small>
-                </div>
-                <div class="p-3 bg-success bg-opacity-10 border border-success rounded-3 d-flex justify-content-between align-items-center">
-                    <span class="fw-semibold">Subtotal Otomatis:</span>
-                    <span class="fs-4 fw-bold text-success" id="modalSubtotal">Rp 0</span>
-                </div>
-            </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-success fw-bold px-4" onclick="tambahKeKeranjang()">
-                    <i class="bi bi-cart-plus me-1"></i> Masukkan Keranjang
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Toast Notifikasi -->
-<div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert">
-        <div class="d-flex">
-            <div class="toast-body fw-semibold" id="toastMsg">Berhasil!</div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-        </div>
-    </div>
-</div>
-
-<!-- Footer -->
-<footer class="footer-leleku pt-5 pb-3 mt-5">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <h5 class="fw-bold text-white mb-3"><i class="bi bi-water me-2"></i>LELEKU</h5>
-                <p class="small opacity-75">Marketplace ikan lele online terpercaya di Kota Depok. Menyediakan ikan lele segar langsung dari kolam budidaya higienis dengan harga petani.</p>
-            </div>
-            <div class="col-md-4">
-                <h6 class="fw-bold text-white mb-3">Menu Utama</h6>
-                <ul class="list-unstyled small">
-                    <li class="mb-2"><a href="#" onclick="showPage('beranda')" class="text-decoration-none text-light opacity-75">Beranda</a></li>
-                    <li class="mb-2"><a href="#" onclick="showPage('produk')" class="text-decoration-none text-light opacity-75">Katalog Produk</a></li>
-                    <li class="mb-2"><a href="#" onclick="showPage('tentang')" class="text-decoration-none text-light opacity-75">Tentang Kami</a></li>
-                    <li class="mb-2"><a href="#" onclick="showPage('kontak')" class="text-decoration-none text-light opacity-75">Kontak Penjual</a></li>
+            <div class="collapse navbar-collapse" id="lelekuNavbar">
+                <ul class="navbar-nav mx-auto my-2 my-lg-0" id="navMenuList">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-route="beranda" onclick="navigateTo('beranda')">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-route="produk" onclick="navigateTo('produk')">Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-route="tentang" onclick="navigateTo('tentang')">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-route="kontak" onclick="navigateTo('kontak')">Kontak</a>
+                    </li>
                 </ul>
-            </div>
-            <div class="col-md-4">
-                <h6 class="fw-bold text-white mb-3">Kontak Penjual</h6>
-                <ul class="list-unstyled small opacity-75">
-                    <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-success"></i> Jl. Pemuda Sawangan Baru, Kota Depok</li>
-                    <li class="mb-2"><i class="bi bi-whatsapp me-2 text-success"></i> 0818-0624-5349 (Admin LELEKU)</li>
-                    <li><i class="bi bi-envelope-fill me-2 text-success"></i> halo@leleku.com</li>
-                </ul>
+
+                <div class="d-flex align-items-center gap-2" id="navRightActions"></div>
             </div>
         </div>
-        <hr class="border-secondary my-4">
-        <div class="text-center small opacity-75">&copy; 2026 LELEKU – Marketplace Ikan Lele Online. Jl. Pemuda Sawangan Baru, Kota Depok.</div>
-    </div>
-</footer>
+    </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // =========================================================================
-    // 1. INISIALISASI DATABASE LOKAL (LOCALSTORAGE)
-    // =========================================================================
-    const defaultProducts = [
-        { id: 1, nama: 'Lele Sangkuriang Segar Hidup', kategori: 'Lele Segar', harga: 24000, stok: 150.5, deskripsi: 'Ikan lele sangkuriang segar ukuran konsumsi (isi 7-9 ekor/kg) dari kolam bioflok bersih tanpa bau tanah.' },
-        { id: 2, nama: 'Lele Dumbo Jumbo Segar', kategori: 'Lele Segar', harga: 26000, stok: 85.0, deskripsi: 'Ikan lele dumbo ukuran besar (isi 4-6 ekor/kg). Daging tebal dan gurih, cocok untuk pecel lele atau bakar.' },
-        { id: 3, nama: 'Lele Fillet Tanpa Tulang', kategori: 'Olahan Beku', harga: 42000, stok: 40.0, deskripsi: 'Daging ikan lele segar yang sudah difillet bersih tanpa duri dan kulit. Dikemas vakum higienis.' },
-        { id: 4, nama: 'Lele Bumbu Kuning Siap Goreng', kategori: 'Olahan Siap Masak', harga: 32000, stok: 60.0, deskripsi: 'Ikan lele segar yang sudah dibersihkan dan dimarinasi dengan rempah bumbu kuning khas nusantara.' }
-    ];
+    <!-- Area Konten Dinamis -->
+    <main class="container py-4" id="mainContent"></main>
 
-    const defaultUsers = [
-        { id: 1, nama: 'Administrator Leleku', email: 'admin@leleku.com', password: 'password123', wa: '081806245349', alamat: 'Jl. Pemuda Sawangan Baru, Kota Depok', role: 'admin' },
-        { id: 2, nama: 'Budi Santoso', email: 'budi@gmail.com', password: 'password123', wa: '089876543210', alamat: 'Jl. Pemuda Sawangan Baru, Kota Depok', role: 'pelanggan' }
-    ];
+    <!-- Modal Pembelian / Kalkulator Harga Per Kg -->
+    <div class="modal fade" id="buyModal" tabindex="-1" aria-labelledby="buyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-card border-0 shadow-lg">
+                <div class="modal-header bg-success text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="buyModalLabel">Detail & Pembelian Ikan Lele</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <span class="badge badge-soft-green mb-2" id="modalKategori">Kategori</span>
+                    <h5 class="fw-bold mb-1" id="modalNamaProduk">Nama Produk</h5>
+                    <p class="text-muted small mb-3" id="modalDeskripsi">Deskripsi produk</p>
 
-    let products = JSON.parse(localStorage.getItem('leleku_products')) || defaultProducts;
-    let users = JSON.parse(localStorage.getItem('leleku_users')) || defaultUsers;
-    let orders = JSON.parse(localStorage.getItem('leleku_orders')) || [];
-    let cart = JSON.parse(localStorage.getItem('leleku_cart')) || [];
-    let currentUser = JSON.parse(localStorage.getItem('leleku_current_user')) || null;
-    let selectedProduct = null;
+                    <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mb-3 border">
+                        <span class="small fw-semibold text-muted">Harga per Kilogram:</span>
+                        <span class="fs-5 fw-bold text-success" id="modalHargaKg">Rp 0</span>
+                    </div>
 
-    function saveData() {
-        localStorage.setItem('leleku_products', JSON.stringify(products));
-        localStorage.setItem('leleku_users', JSON.stringify(users));
-        localStorage.setItem('leleku_orders', JSON.stringify(orders));
-        localStorage.setItem('leleku_cart', JSON.stringify(cart));
-        localStorage.setItem('leleku_current_user', JSON.stringify(currentUser));
-        renderNavbarActions();
-    }
+                    <div class="mb-3">
+                        <label for="modalQtyKg" class="form-label fw-bold">Masukkan Jumlah (Kg)</label>
+                        <div class="input-group input-group-lg">
+                            <input type="number" class="form-control" id="modalQtyKg" min="0.5" step="0.5" value="1" oninput="updateModalSubtotal()">
+                            <span class="input-group-text fw-semibold">Kg</span>
+                        </div>
+                        <div class="form-text">Stok tersedia: <strong id="modalStokKg">0</strong> kg</div>
+                        <div class="text-danger small mt-1 d-none" id="modalErrorMsg"></div>
+                    </div>
 
-    function formatRupiah(num) {
-        return 'Rp ' + Number(num).toLocaleString('id-ID');
-    }
-
-    function showToast(msg, isError = false) {
-        const toastEl = document.getElementById('liveToast');
-        toastEl.className = `toast align-items-center text-bg-${isError ? 'danger' : 'success'} border-0`;
-        document.getElementById('toastMsg').textContent = msg;
-        new bootstrap.Toast(toastEl).show();
-    }
-
-    // =========================================================================
-    // 2. RENDER NAVIGASI SESUAI STATUS LOGIN
-    // =========================================================================
-    function renderNavbarActions() {
-        const navActions = document.getElementById('navActions');
-        let html = '';
-
-        if (!currentUser || currentUser.role === 'pelanggan') {
-            html += `
-                <button onclick="showPage('keranjang')" class="btn btn-outline-success position-relative me-2">
-                    <i class="bi bi-cart3"></i> Keranjang
-                    ${cart.length > 0 ? `<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">${cart.length}</span>` : ''}
-                </button>
-            `;
-        }
-
-        if (currentUser) {
-            html += `
-                <div class="dropdown">
-                    <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        <i class="bi bi-person-circle me-1"></i> ${currentUser.nama}
+                    <div class="p-3 rounded-3 bg-success bg-opacity-10 border border-success d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold text-success">Total Harga Otomatis:</span>
+                        <span class="fs-4 fw-bold text-success" id="modalSubtotalText">Rp 0</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-success fw-bold px-4" onclick="addToCartFromModal()">
+                        <i class="bi bi-cart-plus me-1"></i> Beli / Masukkan Keranjang
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow">
-                        ${currentUser.role === 'admin'
-                            ? `<li><a class="dropdown-item" href="#" onclick="showPage('admin')"><i class="bi bi-speedometer2 me-2"></i>Dashboard Admin</a></li>`
-                            : `<li><a class="dropdown-item" href="#" onclick="showPage('riwayat')"><i class="bi bi-bag-check me-2"></i>Riwayat Pesanan</a></li>`
-                        }
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast (Pengganti alert()) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="lelekuToast" class="toast align-items-center text-bg-success border-0 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="lelekuToastBody">Pesan notifikasi</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-leleku pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="bi bi-water me-2"></i>LELEKU</h5>
+                    <p class="small opacity-75 mb-0">
+                        Marketplace ikan lele online segar dan higienis langsung dari kolam budidaya. Melayani pembelian eceran maupun partai besar.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-3">Navigasi Cepat</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#beranda" onclick="navigateTo('beranda')">Beranda</a></li>
+                        <li class="mb-2"><a href="#produk" onclick="navigateTo('produk')">Produk Ikan Lele</a></li>
+                        <li class="mb-2"><a href="#tentang" onclick="navigateTo('tentang')">Tentang Kami</a></li>
+                        <li class="mb-2"><a href="#kontak" onclick="navigateTo('kontak')">Kontak Penjual</a></li>
                     </ul>
                 </div>
-            `;
-        } else {
-            html += `
-                <button onclick="showPage('login')" class="btn btn-success px-4">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
-                </button>
-            `;
-        }
-        navActions.innerHTML = html;
-    }
-
-    // =========================================================================
-    // 3. KARTU PRODUK & PENCARIAN
-    // =========================================================================
-    function renderProductCards(list) {
-        if (list.length === 0) {
-            return `<div class="col-12"><div class="alert alert-warning text-center py-4">Produk tidak ditemukan.</div></div>`;
-        }
-        return list.map(p => `
-            <div class="col-sm-6 col-lg-3">
-                <div class="card product-card shadow-sm h-100">
-                    <div class="product-img-wrapper">
-                        <i class="bi bi-water display-3"></i>
-                        <span class="small fw-bold mt-1">${p.kategori}</span>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <span class="badge bg-success bg-opacity-10 text-success align-self-start mb-2">${p.kategori}</span>
-                        <h6 class="fw-bold mb-1">${p.nama}</h6>
-                        <p class="price-tag mb-2">${formatRupiah(p.harga)} <span class="text-muted fw-normal fs-6">/ kg</span></p>
-                        <p class="small text-muted mb-3"><i class="bi bi-box-seam me-1"></i> Stok: ${p.stok > 0 ? `<strong>${p.stok} kg</strong>` : '<span class="badge bg-danger">Habis</span>'}</p>
-                        ${p.stok > 0
-                            ? `<button onclick="openBeliModal(${p.id})" class="btn btn-success w-100 fw-semibold mt-auto"><i class="bi bi-cart-plus me-1"></i> Beli Sekarang</button>`
-                            : `<button class="btn btn-secondary w-100 mt-auto" disabled>Stok Habis</button>`
-                        }
-                    </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold text-white mb-3">Informasi Kontak Penjual</h6>
+                    <ul class="list-unstyled small opacity-90 mb-0">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-warning"></i> Jl. Pemuda Sawangan Baru, Kota Depok</li>
+                        <li class="mb-2"><i class="bi bi-whatsapp me-2 text-warning"></i> 0818-0624-5349</li>
+                        <li><i class="bi bi-envelope-fill me-2 text-warning"></i> halo@leleku.com</li>
+                    </ul>
                 </div>
             </div>
-        `).join('');
-    }
+            <hr class="border-light border-opacity-25 my-4">
+            <div class="text-center small opacity-75">
+                &copy; 2026 <strong>LELEKU – Marketplace Ikan Lele Online</strong>. Jl. Pemuda Sawangan Baru, Kota Depok.
+            </div>
+        </div>
+    </footer>
 
-    function filterProduk() {
-        const keyword = document.getElementById('searchInput').value.toLowerCase();
-        const kat = document.getElementById('filterKategori').value;
-        const filtered = products.filter(p => {
-            const matchName = p.nama.toLowerCase().includes(keyword) || p.deskripsi.toLowerCase().includes(keyword);
-            const matchKat = kat === '' || p.kategori === kat;
-            return matchName && matchKat;
-        });
-        document.getElementById('gridProduk').innerHTML = renderProductCards(filtered);
-    }
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    // =========================================================================
-    // 4. ROUTING HALAMAN (FRONTEND, AUTH, PELANGGAN, ADMIN)
-    // =========================================================================
-    function showPage(page, el = null) {
-        if (el) {
-            document.querySelectorAll('#mainMenu .nav-link').forEach(n => n.classList.remove('active'));
-            el.classList.add('active');
+    <script>
+        /* =====================================================================
+           1. DATA AWAL & PENYIMPANAN LOKAL (LOCALSTORAGE)
+           ===================================================================== */
+        const INITIAL_PRODUCTS = [
+            {
+                id: 1,
+                nama: 'Lele Sangkuriang Segar Hidup',
+                kategori: 'Lele Segar',
+                harga: 24000,
+                stok: 150.0,
+                deskripsi: 'Ikan lele sangkuriang segar ukuran konsumsi (isi 7-9 ekor/kg). Dipanen langsung dari kolam budidaya bersih tanpa bau lumpur.'
+            },
+            {
+                id: 2,
+                nama: 'Lele Dumbo Jumbo Segar',
+                kategori: 'Lele Segar',
+                harga: 26000,
+                stok: 85.0,
+                deskripsi: 'Ikan lele dumbo ukuran besar (isi 4-6 ekor/kg). Daging tebal dan gurih, sangat cocok untuk pecel lele atau bakar.'
+            },
+            {
+                id: 3,
+                nama: 'Lele Fillet Tanpa Tulang',
+                kategori: 'Olahan Beku',
+                harga: 42000,
+                stok: 40.0,
+                deskripsi: 'Daging ikan lele segar yang sudah difillet bersih tanpa duri dan kulit. Praktis untuk digoreng tepung atau olahan keluarga.'
+            },
+            {
+                id: 4,
+                nama: 'Lele Bumbu Kuning Siap Goreng',
+                kategori: 'Olahan Siap Masak',
+                harga: 32000,
+                stok: 60.0,
+                deskripsi: 'Ikan lele segar yang sudah dibersihkan dan dimarinasi bumbu kuning khas nusantara. Tinggal digoreng kapan saja.'
+            }
+        ];
+
+        const INITIAL_USERS = [
+            {
+                id: 1,
+                nama: 'Administrator LELEKU',
+                email: 'admin@leleku.com',
+                password: 'password123',
+                wa: '081806245349',
+                alamat: 'Jl. Pemuda Sawangan Baru, Kota Depok',
+                role: 'admin'
+            },
+            {
+                id: 2,
+                nama: 'Budi Santoso',
+                email: 'budi@gmail.com',
+                password: 'password123',
+                wa: '081234567890',
+                alamat: 'Jl. Pemuda Sawangan Baru, Kota Depok',
+                role: 'pelanggan'
+            }
+        ];
+
+        function loadState(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : structuredClone(fallback);
+            } catch (err) {
+                return structuredClone(fallback);
+            }
         }
-        const container = document.getElementById('appContainer');
 
-        if (page === 'beranda') {
-            container.innerHTML = `
-                <div class="hero-banner mb-5">
+        let state = {
+            products: loadState('leleku_v2_products', INITIAL_PRODUCTS),
+            users: loadState('leleku_v2_users', INITIAL_USERS),
+            orders: loadState('leleku_v2_orders', []),
+            cart: loadState('leleku_v2_cart', []),
+            currentUser: loadState('leleku_v2_user', null)
+        };
+
+        let activeModalProduct = null;
+        let currentRoute = 'beranda';
+
+        function persistState() {
+            try {
+                localStorage.setItem('leleku_v2_products', JSON.stringify(state.products));
+                localStorage.setItem('leleku_v2_users', JSON.stringify(state.users));
+                localStorage.setItem('leleku_v2_orders', JSON.stringify(state.orders));
+                localStorage.setItem('leleku_v2_cart', JSON.stringify(state.cart));
+                localStorage.setItem('leleku_v2_user', JSON.stringify(state.currentUser));
+            } catch (err) {
+                showToast('Penyimpanan browser penuh atau dibatasi.', true);
+            }
+            renderNavbarActions();
+        }
+
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function showToast(message, isError = false) {
+            const toastEl = document.getElementById('lelekuToast');
+            const bodyEl = document.getElementById('lelekuToastBody');
+            toastEl.className = `toast align-items-center text-bg-${isError ? 'danger' : 'success'} border-0 shadow`;
+            bodyEl.textContent = message;
+            const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+            toast.show();
+        }
+
+        /* =====================================================================
+           2. NAVIGASI & RENDER HALAMAN
+           ===================================================================== */
+        function renderNavbarActions() {
+            const container = document.getElementById('navRightActions');
+            let html = '';
+
+            if (!state.currentUser || state.currentUser.role === 'pelanggan') {
+                html += `
+                    <button type="button" class="btn btn-outline-success position-relative me-1" onclick="navigateTo('keranjang')">
+                        <i class="bi bi-cart3 me-1"></i> Keranjang
+                        ${state.cart.length > 0 ? `<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">${state.cart.length}</span>` : ''}
+                    </button>
+                `;
+            }
+
+            if (state.currentUser) {
+                html += `
+                    <div class="dropdown">
+                        <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i> ${escapeHtml(state.currentUser.nama)}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+                            ${state.currentUser.role === 'admin'
+                                ? `<li><a class="dropdown-item" href="#admin" onclick="navigateTo('admin')"><i class="bi bi-speedometer2 me-2"></i>Dashboard Admin</a></li>`
+                                : `<li><a class="dropdown-item" href="#riwayat" onclick="navigateTo('riwayat')"><i class="bi bi-bag-check me-2"></i>Riwayat Pesanan</a></li>`
+                            }
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#logout" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <button type="button" class="btn btn-success px-4 fw-semibold" onclick="navigateTo('login')">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                    </button>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function setActiveNav(route) {
+            document.querySelectorAll('#navMenuList .nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-route') === route);
+            });
+        }
+
+        function navigateTo(route) {
+            currentRoute = route;
+            setActiveNav(route);
+
+            const navCollapseEl = document.getElementById('lelekuNavbar');
+            if (navCollapseEl && navCollapseEl.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(navCollapseEl).hide();
+            }
+
+            const main = document.getElementById('mainContent');
+
+            switch (route) {
+                case 'beranda':
+                    main.innerHTML = renderBeranda();
+                    break;
+                case 'produk':
+                    main.innerHTML = renderProdukPage();
+                    break;
+                case 'tentang':
+                    main.innerHTML = renderTentangPage();
+                    break;
+                case 'kontak':
+                    main.innerHTML = renderKontakPage();
+                    break;
+                case 'login':
+                    main.innerHTML = renderLoginPage();
+                    break;
+                case 'register':
+                    main.innerHTML = renderRegisterPage();
+                    break;
+                case 'keranjang':
+                    main.innerHTML = renderKeranjangPage();
+                    break;
+                case 'checkout':
+                    if (!state.currentUser || state.currentUser.role !== 'pelanggan') {
+                        showToast('Silakan login sebagai pelanggan untuk melanjutkan checkout.', true);
+                        navigateTo('login');
+                        return;
+                    }
+                    main.innerHTML = renderCheckoutPage();
+                    break;
+                case 'riwayat':
+                    if (!state.currentUser) {
+                        navigateTo('login');
+                        return;
+                    }
+                    main.innerHTML = renderRiwayatPage();
+                    break;
+                case 'admin':
+                    if (!state.currentUser || state.currentUser.role !== 'admin') {
+                        showToast('Akses ditolak. Halaman ini khusus Admin.', true);
+                        navigateTo('login');
+                        return;
+                    }
+                    main.innerHTML = renderAdminPage();
+                    break;
+                default:
+                    main.innerHTML = renderBeranda();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           3. KOMPONEN KARTU PRODUK & HALAMAN FRONTEND
+           ===================================================================== */
+        function renderProductGridHTML(items) {
+            if (!items.length) {
+                return `
+                    <div class="col-12">
+                        <div class="modern-card p-5 text-center">
+                            <i class="bi bi-search display-4 text-muted mb-2 d-block"></i>
+                            <h5 class="fw-bold">Produk ikan lele tidak ditemukan</h5>
+                            <p class="text-muted small mb-0">Coba kata kunci lain atau pilih semua kategori.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return items.map(p => {
+                const isAvailable = Number(p.stok) > 0;
+                return `
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="product-card h-100 d-flex flex-column">
+                            <div class="product-thumb">
+                                <i class="bi bi-water display-3"></i>
+                                <span class="small fw-bold mt-1">${escapeHtml(p.kategori)}</span>
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <span class="badge badge-soft-green align-self-start mb-2">${escapeHtml(p.kategori)}</span>
+                                <h6 class="fw-bold mb-1">${escapeHtml(p.nama)}</h6>
+                                <div class="price-text mb-2">${formatRupiah(p.harga)} <span class="text-muted fw-normal fs-6">/ kg</span></div>
+                                <p class="small text-muted mb-3">
+                                    <i class="bi bi-box-seam me-1"></i> Stok:
+                                    ${isAvailable
+                                        ? `<strong class="text-dark">${Number(p.stok)} kg</strong>`
+                                        : `<span class="badge bg-danger">Stok Habis</span>`
+                                    }
+                                </p>
+                                <div class="mt-auto">
+                                    ${isAvailable
+                                        ? `<button type="button" class="btn btn-success w-100 fw-semibold" onclick="openBuyModal(${p.id})">
+                                             <i class="bi bi-cart-plus me-1"></i> Beli Sekarang
+                                           </button>`
+                                        : `<button type="button" class="btn btn-secondary w-100" disabled>Stok Habis</button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderBeranda() {
+            return `
+                <section class="hero-banner mb-5">
                     <div class="row align-items-center g-4">
                         <div class="col-lg-7">
-                            <span class="badge bg-light text-success fw-bold mb-2 px-3 py-2 rounded-pill"><i class="bi bi-stars me-1"></i> Panen Segar Setiap Hari • Sawangan, Depok</span>
-                            <h1 class="display-5 fw-bold mb-3">Ikan Lele Segar & Berkualitas Langsung dari Kolam</h1>
-                            <p class="lead mb-4 opacity-90">Pesan ikan lele konsumsi, lele jumbo, hingga olahan lele fillet siap masak dengan harga petani terbaik. Lokasi kami di Jl. Pemuda Sawangan Baru, Kota Depok.</p>
-                            <button onclick="showPage('produk')" class="btn btn-light text-success fw-bold btn-lg px-4 me-2 mb-2"><i class="bi bi-bag-fill me-2"></i>Belanja Sekarang</button>
-                            <a href="https://wa.me/6281806245349?text=Halo%20LELEKU,%20saya%20ingin%20memesan%20ikan%20lele." target="_blank" class="btn btn-outline-light btn-lg px-4 mb-2"><i class="bi bi-whatsapp me-2"></i>Chat 0818-0624-5349</a>
+                            <span class="badge bg-light text-success fw-bold px-3 py-2 rounded-pill mb-3">
+                                <i class="bi bi-stars me-1"></i> LELEKU – Segar Langsung dari Kolam
+                            </span>
+                            <h1 class="display-5 fw-bold mb-3">Jual Beli Ikan Lele Segar & Berkualitas</h1>
+                            <p class="lead opacity-90 mb-4">
+                                Dapatkan ikan lele segar pilihan, lele jumbo, hingga olahan lele siap masak dengan harga per kilogram yang transparan.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-light text-success fw-bold btn-lg px-4" onclick="navigateTo('produk')">
+                                    <i class="bi bi-bag-check me-2"></i>Belanja Sekarang
+                                </button>
+                                <a href="https://wa.me/6281806245349?text=Halo%20LELEKU,%20saya%20ingin%20memesan%20ikan%20lele." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg px-4">
+                                    <i class="bi bi-whatsapp me-2"></i>Chat Penjual
+                                </a>
+                            </div>
                         </div>
                         <div class="col-lg-5 d-none d-lg-block text-center">
-                            <div class="bg-white bg-opacity-10 p-4 rounded-4 border border-light border-opacity-25">
+                            <div class="bg-white bg-opacity-10 border border-light border-opacity-25 rounded-4 p-4">
                                 <i class="bi bi-water display-1"></i>
-                                <h4 class="mt-3 fw-bold">100% Segar & Higienis</h4>
-                                <p class="small mb-2">Kolam bioflok bersih tanpa bau tanah.</p>
-                                <span class="badge bg-light text-success"><i class="bi bi-geo-alt-fill me-1"></i>Sawangan Baru, Kota Depok</span>
+                                <h4 class="fw-bold mt-3">100% Segar & Higienis</h4>
+                                <p class="small mb-0 opacity-90">Jl. Pemuda Sawangan Baru, Kota Depok • WA: 0818-0624-5349</p>
                             </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <div class="row g-3 mb-5">
-                    <div class="col-md-4">
-                        <div class="info-box-card p-3 h-100 d-flex align-items-center gap-3">
-                            <div class="bg-success bg-opacity-10 text-success p-3 rounded-3 fs-4"><i class="bi bi-geo-alt-fill"></i></div>
-                            <div>
-                                <div class="fw-bold small text-success">Lokasi Penjual</div>
-                                <div class="small text-muted">Jl. Pemuda Sawangan Baru, Kota Depok</div>
-                            </div>
+                <section class="mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                        <div>
+                            <span class="badge badge-soft-green mb-1">KATALOG PILIHAN</span>
+                            <h3 class="fw-bold mb-0">Daftar Produk Ikan Lele</h3>
                         </div>
+                        <button type="button" class="btn btn-outline-success btn-sm fw-semibold px-3" onclick="navigateTo('produk')">
+                            Lihat Semua Produk <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
                     </div>
-                    <div class="col-md-4">
-                        <div class="info-box-card p-3 h-100 d-flex align-items-center gap-3">
-                            <div class="bg-success bg-opacity-10 text-success p-3 rounded-3 fs-4"><i class="bi bi-whatsapp"></i></div>
-                            <div>
-                                <div class="fw-bold small text-success">WhatsApp Pemesanan</div>
-                                <div class="small fw-semibold text-dark">0818-0624-5349</div>
-                            </div>
-                        </div>
+                    <div class="row g-4">
+                        ${renderProductGridHTML(state.products)}
                     </div>
-                    <div class="col-md-4">
-                        <div class="info-box-card p-3 h-100 d-flex align-items-center gap-3">
-                            <div class="bg-success bg-opacity-10 text-success p-3 rounded-3 fs-4"><i class="bi bi-truck"></i></div>
-                            <div>
-                                <div class="fw-bold small text-success">Pengiriman & COD</div>
-                                <div class="small text-muted">Transfer Bank, QRIS & Bayar di Tempat</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </section>
 
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
-                        <span class="section-badge mb-1">KATALOG TERBARU</span>
-                        <h3 class="fw-bold mb-0">Katalog Ikan Lele Unggulan</h3>
-                    </div>
-                    <button onclick="showPage('produk')" class="btn btn-outline-success btn-sm fw-semibold px-3">Lihat Semua</button>
-                </div>
-                <div class="row g-4 mb-5">${renderProductCards(products.slice(0, 8))}</div>
-            `;
-        } else if (page === 'produk') {
-            const kategoris = [...new Set(products.map(p => p.kategori))];
-            container.innerHTML = `
-                <div class="row align-items-center mb-4 g-2">
-                    <div class="col-md-5"><h2 class="fw-bold text-success mb-0">Katalog Produk Ikan Lele</h2></div>
-                    <div class="col-md-7 d-flex gap-2">
-                        <select id="filterKategori" onchange="filterProduk()" class="form-select">
-                            <option value="">Semua Kategori</option>
-                            ${kategoris.map(k => `<option value="${k}">${k}</option>`).join('')}
-                        </select>
-                        <input type="text" id="searchInput" onkeyup="filterProduk()" class="form-control" placeholder="Cari ikan lele...">
-                    </div>
-                </div>
-                <div class="row g-4" id="gridProduk">${renderProductCards(products)}</div>
-            `;
-        } else if (page === 'tentang') {
-            container.innerHTML = `
-                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
-                    <span class="badge bg-success align-self-start mb-2">Tentang LELEKU</span>
-                    <h2 class="fw-bold mb-3">Menghubungkan Petani Lele Langsung ke Konsumen</h2>
-                    <p class="text-muted">LELEKU bermitra dengan peternak lele bioflok lokal untuk menghadirkan ikan lele segar, bebas bau lumpur, dengan harga transparan per kilogram.</p>
-                    <div class="alert alert-success bg-opacity-10 border-success mt-2 mb-0">
-                        <i class="bi bi-geo-alt-fill me-2 text-success"></i><strong>Alamat Kami:</strong> Jl. Pemuda Sawangan Baru, Kota Depok • <strong>No. HP/WA:</strong> 0818-0624-5349
-                    </div>
-                </div>
-            `;
-        } else if (page === 'kontak') {
-            container.innerHTML = `
-                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
-                    <span class="section-badge mb-2">LAYANAN PELANGGAN</span>
-                    <h3 class="fw-bold text-success mb-4">Hubungi Penjual LELEKU</h3>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="info-box-card p-3 h-100">
-                                <p class="mb-2"><i class="bi bi-whatsapp text-success me-2 fs-5"></i> <strong>Nomor HP / WhatsApp:</strong> <span class="fw-bold">0818-0624-5349</span></p>
-                                <p class="mb-2"><i class="bi bi-geo-alt-fill text-success me-2 fs-5"></i> <strong>Alamat:</strong> Jl. Pemuda Sawangan Baru, Kota Depok</p>
-                                <p class="mb-0"><i class="bi bi-envelope-fill text-success me-2 fs-5"></i> <strong>Email:</strong> halo@leleku.com</p>
-                            </div>
+                <section class="modern-card p-4 mt-5">
+                    <div class="row align-items-center g-3">
+                        <div class="col-md-8">
+                            <h5 class="fw-bold text-success mb-1"><i class="bi bi-shop me-2"></i>Informasi Kontak Penjual LELEKU</h5>
+                            <p class="text-muted small mb-1"><strong>Alamat:</strong> Jl. Pemuda Sawangan Baru, Kota Depok</p>
+                            <p class="text-muted small mb-0"><strong>No. HP / WhatsApp:</strong> 0818-0624-5349</p>
                         </div>
-                        <div class="col-md-6 d-flex align-items-center">
-                            <a href="https://wa.me/6281806245349?text=Halo%20LELEKU,%20saya%20ingin%20bertanya%20stok%20ikan%20lele." target="_blank" class="btn btn-success btn-lg w-100 fw-bold py-3">
-                                <i class="bi bi-whatsapp me-2"></i> Chat WhatsApp Sekarang (081806245349)
+                        <div class="col-md-4 text-md-end">
+                            <a href="https://wa.me/6281806245349" target="_blank" rel="noopener noreferrer" class="btn btn-success fw-bold px-4">
+                                <i class="bi bi-whatsapp me-2"></i>Hubungi 081806245349
                             </a>
                         </div>
                     </div>
-                </div>
+                </section>
             `;
-        } else if (page === 'login') {
-            container.innerHTML = `
-                <div class="row justify-content-center my-4">
+        }
+
+        function renderProdukPage() {
+            const categories = [...new Set(state.products.map(p => p.kategori))];
+            return `
+                <div class="row align-items-center mb-4 g-3">
                     <div class="col-md-5">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
-                            <h3 class="fw-bold text-success text-center mb-1">Login ke LELEKU</h3>
-                            <p class="text-muted small text-center mb-4">Masuk sebagai Pelanggan atau Admin</p>
-                            <form onsubmit="prosesLogin(event)">
-                                <div class="mb-3"><label class="form-label fw-semibold">Email</label><input type="email" id="loginEmail" class="form-control" placeholder="admin@leleku.com atau budi@gmail.com" required></div>
-                                <div class="mb-3"><label class="form-label fw-semibold">Password</label><input type="password" id="loginPassword" class="form-control" placeholder="password123" required></div>
-                                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Masuk</button>
-                            </form>
-                            <div class="alert alert-light border mt-3 small mb-0">
-                                <strong>Akun Demo:</strong><br>
-                                • Admin: <code>admin@leleku.com</code> / <code>password123</code><br>
-                                • Pelanggan: <code>budi@gmail.com</code> / <code>password123</code>
-                            </div>
-                            <div class="text-center mt-3 small">Belum punya akun? <a href="#" onclick="showPage('register')" class="text-success fw-bold">Daftar Pelanggan</a></div>
-                        </div>
+                        <h2 class="fw-bold text-success mb-1">Katalog Produk Ikan Lele</h2>
+                        <p class="text-muted small mb-0">Pilih produk, masukkan jumlah kilogram, lalu checkout</p>
                     </div>
-                </div>
-            `;
-        } else if (page === 'register') {
-            container.innerHTML = `
-                <div class="row justify-content-center my-4">
-                    <div class="col-md-6">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
-                            <h3 class="fw-bold text-success text-center mb-1">Registrasi Pelanggan</h3>
-                            <p class="text-muted small text-center mb-4">Buat akun baru untuk mulai memesan ikan lele</p>
-                            <form onsubmit="prosesRegister(event)">
-                                <div class="mb-3"><label class="form-label fw-semibold">Nama Lengkap</label><input type="text" id="regNama" class="form-control" required></div>
-                                <div class="mb-3"><label class="form-label fw-semibold">Email</label><input type="email" id="regEmail" class="form-control" required></div>
-                                <div class="mb-3"><label class="form-label fw-semibold">Nomor WhatsApp</label><input type="text" id="regWa" class="form-control" required></div>
-                                <div class="mb-3"><label class="form-label fw-semibold">Alamat Lengkap</label><textarea id="regAlamat" class="form-control" rows="2" required></textarea></div>
-                                <div class="mb-3"><label class="form-label fw-semibold">Password</label><input type="password" id="regPassword" class="form-control" minlength="6" required></div>
-                                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Daftar Sekarang</button>
-                            </form>
-                            <div class="text-center mt-3 small">Sudah punya akun? <a href="#" onclick="showPage('login')" class="text-success fw-bold">Login</a></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        } else if (page === 'keranjang') {
-            let total = cart.reduce((sum, item) => sum + item.subtotal, 0);
-            container.innerHTML = `
-                <h2 class="fw-bold text-success mb-4"><i class="bi bi-cart3 me-2"></i>Keranjang Belanja</h2>
-                ${cart.length === 0 ? `
-                    <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
-                        <h5>Keranjang Anda masih kosong</h5>
-                        <div><button onclick="showPage('produk')" class="btn btn-success mt-3">Pilih Ikan Lele</button></div>
-                    </div>
-                ` : `
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-                        <div class="table-responsive">
-                            <table class="table align-middle mb-0">
-                                <thead class="table-success"><tr><th class="ps-4">Produk</th><th>Harga/Kg</th><th>Jumlah</th><th>Subtotal</th><th>Aksi</th></tr></thead>
-                                <tbody>
-                                    ${cart.map((c, idx) => `
-                                        <tr>
-                                            <td class="ps-4 fw-bold">${c.nama}</td>
-                                            <td>${formatRupiah(c.harga)}</td>
-                                            <td>${c.kg} kg</td>
-                                            <td class="fw-bold text-success">${formatRupiah(c.subtotal)}</td>
-                                            <td><button onclick="hapusItemKeranjang(${idx})" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="card-footer bg-white p-4 text-end">
-                            <h4 class="fw-bold text-success mb-3">Total: ${formatRupiah(total)}</h4>
-                            <button onclick="lanjutCheckout()" class="btn btn-success btn-lg px-5 fw-bold">Lanjut ke Checkout</button>
-                        </div>
-                    </div>
-                `}
-            `;
-        } else if (page === 'checkout') {
-            if (!currentUser || currentUser.role !== 'pelanggan') {
-                showToast('Silakan login sebagai pelanggan terlebih dahulu!', true);
-                showPage('login');
-                return;
-            }
-            let total = cart.reduce((sum, item) => sum + item.subtotal, 0);
-            container.innerHTML = `
-                <h2 class="fw-bold text-success mb-4">Checkout & Pembayaran</h2>
-                <form onsubmit="prosesCheckout(event)" class="row g-4">
                     <div class="col-md-7">
-                        <div class="card border-0 shadow-sm rounded-4 p-4">
-                            <h5 class="fw-bold mb-3">Data Pengiriman</h5>
-                            <div class="mb-3"><label class="form-label">Nama Penerima</label><input type="text" id="coNama" class="form-control" value="${currentUser.nama}" required></div>
-                            <div class="mb-3"><label class="form-label">Nomor WhatsApp</label><input type="text" id="coWa" class="form-control" value="${currentUser.wa}" required></div>
-                            <div class="mb-3"><label class="form-label">Alamat Pengiriman</label><textarea id="coAlamat" class="form-control" required>${currentUser.alamat}</textarea></div>
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Metode Pembayaran</label>
-                                <select id="coMetode" class="form-select" onchange="toggleBuktiBayar()" required>
-                                    <option value="Transfer Bank">Transfer Bank (BCA: 123-456-7890)</option>
-                                    <option value="QRIS">QRIS (Scan QR LELEKU)</option>
-                                    <option value="COD">COD (Bayar di Tempat)</option>
+                        <div class="row g-2">
+                            <div class="col-sm-5">
+                                <select id="filterCatSelect" class="form-select" onchange="applyProductFilter()">
+                                    <option value="">Semua Kategori</option>
+                                    ${categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
                                 </select>
                             </div>
-                            <div id="infoQris" class="alert alert-success text-center d-none">
-                                <i class="bi bi-qr-code display-1"></i>
-                                <div class="small fw-bold">Scan QRIS LELEKU (Simulasi)</div>
-                            </div>
-                            <div id="boxBukti" class="mb-3">
-                                <label class="form-label text-danger fw-bold">Upload Bukti Pembayaran *</label>
-                                <input type="file" id="coBukti" accept="image/*" class="form-control" required>
-                                <small class="text-muted">Pembayaran tidak otomatis berhasil sebelum diverifikasi oleh Admin.</small>
+                            <div class="col-sm-7">
+                                <input type="search" id="searchProdInput" class="form-control" placeholder="Cari nama ikan lele..." oninput="applyProductFilter()">
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="row g-4" id="filteredProductsGrid">
+                    ${renderProductGridHTML(state.products)}
+                </div>
+            `;
+        }
+
+        function applyProductFilter() {
+            const cat = (document.getElementById('filterCatSelect')?.value || '').toLowerCase();
+            const q = (document.getElementById('searchProdInput')?.value || '').trim().toLowerCase();
+            const filtered = state.products.filter(p => {
+                const matchCat = !cat || p.kategori.toLowerCase() === cat;
+                const matchText = !q || p.nama.toLowerCase().includes(q) || p.deskripsi.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+            const grid = document.getElementById('filteredProductsGrid');
+            if (grid) {
+                grid.innerHTML = renderProductGridHTML(filtered);
+            }
+        }
+
+        function renderTentangPage() {
+            return `
+                <div class="modern-card p-4 p-md-5">
+                    <span class="badge badge-soft-green mb-2">TENTANG LELEKU</span>
+                    <h2 class="fw-bold mb-3">LELEKU – Marketplace Ikan Lele Online</h2>
+                    <p class="text-muted">
+                        LELEKU adalah platform jual beli ikan lele segar maupun olahan secara online yang menghubungkan budidaya ikan lele berkualitas langsung dengan konsumen rumah tangga, warung makan, dan usaha kuliner.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Kami mengutamakan kesegaran panen, ketepatan timbangan per kilogram, serta pelayanan yang ramah dan cepat.
+                    </p>
+                    <div class="p-3 rounded-3 bg-success bg-opacity-10 border border-success small">
+                        <strong>Lokasi Penjual:</strong> Jl. Pemuda Sawangan Baru, Kota Depok &nbsp;|&nbsp;
+                        <strong>Kontak HP/WA:</strong> 0818-0624-5349
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderKontakPage() {
+            return `
+                <div class="row g-4">
                     <div class="col-md-5">
-                        <div class="card border-0 shadow-sm rounded-4 p-4">
-                            <h5 class="fw-bold mb-3">Ringkasan Tagihan</h5>
+                        <div class="modern-card p-4 h-100 bg-success text-white border-0">
+                            <h4 class="fw-bold mb-4">Kontak Penjual LELEKU</h4>
+                            <p class="mb-3"><i class="bi bi-geo-alt-fill me-2"></i><strong>Alamat:</strong><br><span class="opacity-90">Jl. Pemuda Sawangan Baru, Kota Depok</span></p>
+                            <p class="mb-3"><i class="bi bi-whatsapp me-2"></i><strong>No. HP / WhatsApp:</strong><br><span class="opacity-90">0818-0624-5349</span></p>
+                            <p class="mb-0"><i class="bi bi-envelope-fill me-2"></i><strong>Email:</strong><br><span class="opacity-90">halo@leleku.com</span></p>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="modern-card p-4 h-100">
+                            <h4 class="fw-bold mb-3">Kirim Pesan Pertanyaan</h4>
+                            <form onsubmit="handleContactForm(event)">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nama Anda</label>
+                                    <input type="text" class="form-control" required placeholder="Masukkan nama lengkap">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                                    <input type="text" class="form-control" required placeholder="08xxxxxxxxxx">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Pesan</label>
+                                    <textarea class="form-control" rows="3" required placeholder="Tanyakan stok, harga partai, atau pengiriman..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success fw-bold px-4">Kirim Pesan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Pesan Anda telah terkirim. Anda juga bisa langsung menghubungi 0818-0624-5349.');
+        }
+
+        /* =====================================================================
+           4. SISTEM LOGIN & REGISTRASI
+           ===================================================================== */
+        function renderLoginPage() {
+            return `
+                <div class="row justify-content-center my-3">
+                    <div class="col-md-5">
+                        <div class="modern-card p-4 p-md-5">
+                            <h3 class="fw-bold text-success text-center mb-1">Login LELEKU</h3>
+                            <p class="text-muted small text-center mb-4">Masuk sebagai Pelanggan atau Admin</p>
+
+                            <form onsubmit="handleLogin(event)">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" id="loginEmail" class="form-control" required placeholder="Masukkan email">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    <input type="password" id="loginPassword" class="form-control" required placeholder="Masukkan password">
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Masuk</button>
+                            </form>
+
+                            <div class="bg-light border rounded-3 p-3 mt-4 small">
+                                <div class="fw-bold mb-1">Akun Demo Tersedia:</div>
+                                <div>Admin: <code>admin@leleku.com</code> / <code>password123</code></div>
+                                <div>Pelanggan: <code>budi@gmail.com</code> / <code>password123</code></div>
+                            </div>
+
+                            <div class="text-center mt-3 small">
+                                Belum punya akun pelanggan? <a href="#register" class="text-success fw-bold text-decoration-none" onclick="navigateTo('register')">Daftar di sini</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRegisterPage() {
+            return `
+                <div class="row justify-content-center my-3">
+                    <div class="col-md-6">
+                        <div class="modern-card p-4 p-md-5">
+                            <h3 class="fw-bold text-success text-center mb-1">Registrasi Pelanggan</h3>
+                            <p class="text-muted small text-center mb-4">Daftar akun baru untuk belanja ikan lele di LELEKU</p>
+
+                            <form onsubmit="handleRegister(event)">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nama Lengkap</label>
+                                    <input type="text" id="regName" class="form-control" required placeholder="Nama lengkap Anda">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" id="regEmail" class="form-control" required placeholder="email@contoh.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                                    <input type="text" id="regWa" class="form-control" required placeholder="08xxxxxxxxxx">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Alamat Lengkap</label>
+                                    <textarea id="regAlamat" class="form-control" rows="2" required placeholder="Jl. Pemuda Sawangan Baru, Kota Depok"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    <input type="password" id="regPassword" class="form-control" minlength="6" required placeholder="Minimal 6 karakter">
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Daftar Pelanggan</button>
+                            </form>
+
+                            <div class="text-center mt-3 small">
+                                Sudah punya akun? <a href="#login" class="text-success fw-bold text-decoration-none" onclick="navigateTo('login')">Login</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!user) {
+                showToast('Email atau password tidak sesuai.', true);
+                return;
+            }
+
+            state.currentUser = user;
+            persistState();
+            showToast(`Login berhasil. Selamat datang, ${user.nama}!`);
+            navigateTo(user.role === 'admin' ? 'admin' : 'beranda');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const nama = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const wa = document.getElementById('regWa').value.trim();
+            const alamat = document.getElementById('regAlamat').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (state.users.some(u => u.email.toLowerCase() === email)) {
+                showToast('Email tersebut sudah terdaftar.', true);
+                return;
+            }
+
+            state.users.push({
+                id: Date.now(),
+                nama,
+                email,
+                wa,
+                alamat,
+                password,
+                role: 'pelanggan'
+            });
+            persistState();
+            showToast('Registrasi pelanggan berhasil! Silakan login.');
+            navigateTo('login');
+        }
+
+        function handleLogout() {
+            state.currentUser = null;
+            persistState();
+            showToast('Anda telah keluar dari akun.');
+            navigateTo('beranda');
+        }
+
+        /* =====================================================================
+           5. PEMBELIAN, KERANJANG, CHECKOUT & RIWAYAT PESANAN
+           ===================================================================== */
+        function openBuyModal(productId) {
+            if (state.currentUser && state.currentUser.role === 'admin') {
+                showToast('Akun Admin tidak dapat melakukan pembelian.', true);
+                return;
+            }
+
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod || prod.stok <= 0) {
+                showToast('Produk tidak tersedia atau stok habis.', true);
+                return;
+            }
+
+            activeModalProduct = prod;
+            document.getElementById('modalKategori').textContent = prod.kategori;
+            document.getElementById('modalNamaProduk').textContent = prod.nama;
+            document.getElementById('modalDeskripsi').textContent = prod.deskripsi;
+            document.getElementById('modalHargaKg').textContent = formatRupiah(prod.harga);
+            document.getElementById('modalStokKg').textContent = Number(prod.stok);
+
+            const qtyInput = document.getElementById('modalQtyKg');
+            qtyInput.value = prod.stok >= 1 ? 1 : 0.5;
+            qtyInput.max = prod.stok;
+
+            document.getElementById('modalErrorMsg').classList.add('d-none');
+            updateModalSubtotal();
+
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('buyModal'));
+            modal.show();
+        }
+
+        function updateModalSubtotal() {
+            if (!activeModalProduct) return;
+            const qty = parseFloat(document.getElementById('modalQtyKg').value) || 0;
+            const errEl = document.getElementById('modalErrorMsg');
+
+            if (qty <= 0) {
+                errEl.textContent = 'Jumlah kilogram harus lebih dari 0.';
+                errEl.classList.remove('d-none');
+            } else if (qty > activeModalProduct.stok) {
+                errEl.textContent = `Jumlah melebihi stok tersedia (${activeModalProduct.stok} kg).`;
+                errEl.classList.remove('d-none');
+            } else {
+                errEl.classList.add('d-none');
+            }
+
+            document.getElementById('modalSubtotalText').textContent = formatRupiah(Math.max(0, qty) * activeModalProduct.harga);
+        }
+
+        function addToCartFromModal() {
+            if (!activeModalProduct) return;
+            const qty = parseFloat(document.getElementById('modalQtyKg').value);
+
+            if (isNaN(qty) || qty <= 0 || qty > activeModalProduct.stok) {
+                showToast('Periksa kembali jumlah kilogram yang dimasukkan.', true);
+                return;
+            }
+
+            const existing = state.cart.find(item => item.productId === activeModalProduct.id);
+            const newTotalKg = (existing ? existing.kg : 0) + qty;
+
+            if (newTotalKg > activeModalProduct.stok) {
+                showToast(`Total di keranjang melebihi stok (${activeModalProduct.stok} kg).`, true);
+                return;
+            }
+
+            if (existing) {
+                existing.kg = newTotalKg;
+                existing.subtotal = existing.kg * existing.harga;
+            } else {
+                state.cart.push({
+                    productId: activeModalProduct.id,
+                    nama: activeModalProduct.nama,
+                    harga: activeModalProduct.harga,
+                    kg: qty,
+                    subtotal: qty * activeModalProduct.harga
+                });
+            }
+
+            persistState();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('buyModal')).hide();
+            showToast('Produk ditambahkan ke keranjang belanja.');
+        }
+
+        function renderKeranjangPage() {
+            const total = state.cart.reduce((acc, item) => acc + Number(item.subtotal), 0);
+
+            if (!state.cart.length) {
+                return `
+                    <div class="modern-card p-5 text-center">
+                        <i class="bi bi-cart-x display-1 text-muted mb-3 d-block"></i>
+                        <h4 class="fw-bold">Keranjang Belanja Kosong</h4>
+                        <p class="text-muted mb-4">Silakan pilih produk ikan lele segar terlebih dahulu.</p>
+                        <button type="button" class="btn btn-success px-4 fw-bold" onclick="navigateTo('produk')">
+                            Lihat Katalog Produk
+                        </button>
+                    </div>
+                `;
+            }
+
+            return `
+                <h2 class="fw-bold text-success mb-4"><i class="bi bi-cart3 me-2"></i>Keranjang Belanja</h2>
+                <div class="modern-card overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-success">
+                                <tr>
+                                    <th class="ps-4">Produk Ikan Lele</th>
+                                    <th>Harga / Kg</th>
+                                    <th>Jumlah (Kg)</th>
+                                    <th>Subtotal</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${state.cart.map((item, index) => `
+                                    <tr>
+                                        <td class="ps-4 fw-bold">${escapeHtml(item.nama)}</td>
+                                        <td>${formatRupiah(item.harga)}</td>
+                                        <td>${Number(item.kg)} kg</td>
+                                        <td class="fw-bold text-success">${formatRupiah(item.subtotal)}</td>
+                                        <td class="text-center">
+                                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeCartItem(${index})">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <button type="button" class="btn btn-outline-success" onclick="navigateTo('produk')">
+                            <i class="bi bi-plus-circle me-1"></i> Tambah Produk
+                        </button>
+                        <div class="text-end">
+                            <div class="small text-muted">Total Pembayaran</div>
+                            <h3 class="fw-bold text-success mb-3">${formatRupiah(total)}</h3>
+                            <button type="button" class="btn btn-success btn-lg px-5 fw-bold" onclick="navigateTo('checkout')">
+                                Lanjut Checkout <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            persistState();
+            showToast('Item dihapus dari keranjang.');
+            navigateTo('keranjang');
+        }
+
+        function renderCheckoutPage() {
+            if (!state.cart.length) {
+                return `<div class="alert alert-info">Keranjang kosong. Silakan pilih produk terlebih dahulu.</div>`;
+            }
+
+            const total = state.cart.reduce((acc, item) => acc + Number(item.subtotal), 0);
+
+            return `
+                <h2 class="fw-bold text-success mb-4"><i class="bi bi-bag-check me-2"></i>Checkout Pesanan</h2>
+                <form onsubmit="handleCheckoutSubmit(event)" class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="modern-card p-4 mb-4">
+                            <h5 class="fw-bold mb-3">1. Informasi Pengiriman</h5>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Nama Penerima</label>
+                                <input type="text" id="coNama" class="form-control" value="${escapeHtml(state.currentUser.nama)}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                                <input type="text" id="coWa" class="form-control" value="${escapeHtml(state.currentUser.wa)}" required>
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label fw-semibold">Alamat Pengiriman</label>
+                                <textarea id="coAlamat" class="form-control" rows="3" required>${escapeHtml(state.currentUser.alamat)}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="modern-card p-4">
+                            <h5 class="fw-bold mb-3">2. Metode & Bukti Pembayaran</h5>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Pilih Metode Pembayaran</label>
+                                <select id="coMetode" class="form-select" onchange="togglePaymentFields()" required>
+                                    <option value="Transfer Bank">Transfer Bank (BCA 123-456-7890 a.n. LELEKU)</option>
+                                    <option value="QRIS">QRIS (Simulasi Pembayaran QRIS)</option>
+                                    <option value="COD">COD (Cash on Delivery / Bayar di Tempat)</option>
+                                </select>
+                            </div>
+
+                            <div id="qrisPreviewBox" class="alert alert-success text-center d-none">
+                                <i class="bi bi-qr-code display-1 d-block mb-1"></i>
+                                <div class="small fw-bold">Simulasi QRIS LELEKU – Nominal: ${formatRupiah(total)}</div>
+                            </div>
+
+                            <div id="proofUploadBox" class="mb-0">
+                                <label class="form-label fw-bold text-danger">Upload Bukti Pembayaran *</label>
+                                <input type="file" id="coBukti" class="form-control" accept="image/*" required>
+                                <div class="form-text">Status pembayaran awal: <strong>menunggu</strong> (diverifikasi manual oleh Admin).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="modern-card p-4">
+                            <h5 class="fw-bold mb-3">Ringkasan Pesanan</h5>
                             <ul class="list-group list-group-flush mb-3">
-                                ${cart.map(c => `<li class="list-group-item px-0 d-flex justify-content-between"><span>${c.nama} (${c.kg}kg)</span><strong>${formatRupiah(c.subtotal)}</strong></li>`).join('')}
+                                ${state.cart.map(item => `
+                                    <li class="list-group-item px-0 d-flex justify-content-between">
+                                        <div>
+                                            <div class="fw-semibold">${escapeHtml(item.nama)}</div>
+                                            <small class="text-muted">${Number(item.kg)} kg × ${formatRupiah(item.harga)}</small>
+                                        </div>
+                                        <span class="fw-bold">${formatRupiah(item.subtotal)}</span>
+                                    </li>
+                                `).join('')}
                             </ul>
-                            <h3 class="fw-bold text-success mb-4">${formatRupiah(total)}</h3>
-                            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold">Buat Pesanan</button>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-4">
+                                <span class="fw-bold fs-5">Total Tagihan</span>
+                                <span class="fw-bold fs-4 text-success">${formatRupiah(total)}</span>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold">
+                                Simpan Pesanan
+                            </button>
                         </div>
                     </div>
                 </form>
             `;
-        } else if (page === 'riwayat') {
-            if (!currentUser) { showPage('login'); return; }
-            const myOrders = orders.filter(o => o.userId === currentUser.id);
-            container.innerHTML = `
-                <h2 class="fw-bold text-success mb-4">Riwayat Pesanan Saya</h2>
-                ${myOrders.length === 0 ? `<div class="alert alert-info">Belum ada riwayat pesanan.</div>` : myOrders.map(o => `
-                    <div class="card border-0 shadow-sm rounded-4 mb-3 p-4">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
-                            <strong class="text-success fs-5">${o.kode}</strong>
-                            <div>
-                                <span class="badge ${o.statusBayar === 'berhasil' ? 'bg-success' : (o.statusBayar === 'ditolak' ? 'bg-danger' : 'bg-warning text-dark')}">Pembayaran: ${o.statusBayar.toUpperCase()}</span>
-                                <span class="badge bg-primary ms-1">Pesanan: ${o.statusPesanan}</span>
-                            </div>
-                        </div>
-                        <p class="mb-1"><strong>Item:</strong> ${o.items}</p>
-                        <p class="mb-1 small text-muted"><strong>Kirim ke:</strong> ${o.penerima} (${o.wa}) - ${o.alamat}</p>
-                        <div class="fw-bold text-success mt-2">Total: ${formatRupiah(o.total)} (${o.metode})</div>
-                    </div>
-                `).join('')}
-            `;
-        } else if (page === 'admin') {
-            if (!currentUser || currentUser.role !== 'admin') {
-                showToast('Akses ditolak! Halaman khusus Admin.', true);
-                showPage('login');
+        }
+
+        function togglePaymentFields() {
+            const method = document.getElementById('coMetode')?.value;
+            const qrisBox = document.getElementById('qrisPreviewBox');
+            const proofBox = document.getElementById('proofUploadBox');
+            const proofInput = document.getElementById('coBukti');
+
+            if (qrisBox) {
+                qrisBox.classList.toggle('d-none', method !== 'QRIS');
+            }
+            if (proofBox && proofInput) {
+                if (method === 'COD') {
+                    proofBox.classList.add('d-none');
+                    proofInput.removeAttribute('required');
+                } else {
+                    proofBox.classList.remove('d-none');
+                    proofInput.setAttribute('required', 'required');
+                }
+            }
+        }
+
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            if (!state.cart.length || !state.currentUser) return;
+
+            const penerima = document.getElementById('coNama').value.trim();
+            const wa = document.getElementById('coWa').value.trim();
+            const alamat = document.getElementById('coAlamat').value.trim();
+            const metode = document.getElementById('coMetode').value;
+            const buktiFile = document.getElementById('coBukti')?.files?.[0] || null;
+
+            if (metode !== 'COD' && !buktiFile) {
+                showToast('Bukti pembayaran wajib dipilih untuk Transfer Bank / QRIS.', true);
                 return;
             }
-            const pelangganList = users.filter(u => u.role === 'pelanggan');
-            container.innerHTML = `
+
+            // Validasi dan kurangi stok produk
+            for (const item of state.cart) {
+                const prod = state.products.find(p => p.id === item.productId);
+                if (!prod || prod.stok < item.kg) {
+                    showToast(`Stok ${item.nama} tidak mencukupi.`, true);
+                    return;
+                }
+            }
+
+            state.cart.forEach(item => {
+                const prod = state.products.find(p => p.id === item.productId);
+                if (prod) {
+                    prod.stok = Number((prod.stok - item.kg).toFixed(2));
+                }
+            });
+
+            const total = state.cart.reduce((sum, item) => sum + Number(item.subtotal), 0);
+            const itemsSummary = state.cart.map(item => `${item.nama} (${Number(item.kg)} kg)`).join(', ');
+            const orderCode = 'LLK-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+
+            state.orders.unshift({
+                id: Date.now(),
+                userId: state.currentUser.id,
+                kode: orderCode,
+                tanggal: new Date().toLocaleString('id-ID'),
+                penerima,
+                wa,
+                alamat,
+                items: itemsSummary,
+                total,
+                metode,
+                buktiNama: metode === 'COD' ? 'COD (Bayar di Tempat)' : buktiFile.name,
+                statusBayar: 'menunggu',
+                statusPesanan: 'menunggu_pembayaran'
+            });
+
+            state.cart = [];
+            persistState();
+            showToast(`Pesanan ${orderCode} tersimpan. Status pembayaran: menunggu verifikasi Admin.`);
+            navigateTo('riwayat');
+        }
+
+        function renderRiwayatPage() {
+            const myOrders = state.orders.filter(o => o.userId === state.currentUser.id);
+
+            return `
+                <h2 class="fw-bold text-success mb-4"><i class="bi bi-clock-history me-2"></i>Riwayat Pesanan</h2>
+                ${!myOrders.length
+                    ? `<div class="modern-card p-5 text-center">
+                         <h5 class="fw-bold">Belum ada pesanan</h5>
+                         <p class="text-muted">Pesanan Anda akan muncul di sini setelah checkout.</p>
+                         <button type="button" class="btn btn-success" onclick="navigateTo('produk')">Belanja Sekarang</button>
+                       </div>`
+                    : myOrders.map(o => {
+                        const bayarBadge = o.statusBayar === 'berhasil'
+                            ? 'bg-success'
+                            : (o.statusBayar === 'ditolak' ? 'bg-danger' : 'bg-warning text-dark');
+                        return `
+                            <div class="modern-card p-4 mb-3">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <div>
+                                        <span class="fw-bold text-success fs-5 me-2">${escapeHtml(o.kode)}</span>
+                                        <small class="text-muted">${escapeHtml(o.tanggal)}</small>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge ${bayarBadge}">Pembayaran: ${escapeHtml(o.statusBayar)}</span>
+                                        <span class="badge bg-primary">Pesanan: ${escapeHtml(o.statusPesanan)}</span>
+                                    </div>
+                                </div>
+                                <p class="mb-1"><strong>Produk:</strong> ${escapeHtml(o.items)}</p>
+                                <p class="mb-1 small text-muted"><strong>Penerima:</strong> ${escapeHtml(o.penerima)} (${escapeHtml(o.wa)}) – ${escapeHtml(o.alamat)}</p>
+                                <p class="mb-0 small text-muted"><strong>Metode:</strong> ${escapeHtml(o.metode)} (${escapeHtml(o.buktiNama)})</p>
+                                <div class="fw-bold text-success fs-5 mt-2">Total: ${formatRupiah(o.total)}</div>
+                            </div>
+                        `;
+                    }).join('')
+                }
+            `;
+        }
+
+        /* =====================================================================
+           6. BACKEND ADMIN (STATISTIK, CRUD PRODUK, PESANAN & PELANGGAN)
+           ===================================================================== */
+        function renderAdminPage() {
+            const pelangganList = state.users.filter(u => u.role === 'pelanggan');
+
+            return `
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-                    <h2 class="fw-bold text-success mb-0">Dashboard Admin LELEKU</h2>
-                    <span class="badge bg-success px-3 py-2">Admin: ${currentUser.nama}</span>
+                    <div>
+                        <h2 class="fw-bold text-success mb-0">Dashboard Admin LELEKU</h2>
+                        <small class="text-muted">Kelola produk, stok, harga, pesanan, verifikasi pembayaran, dan pelanggan</small>
+                    </div>
+                    <span class="badge bg-success px-3 py-2">Admin: ${escapeHtml(state.currentUser.nama)}</span>
                 </div>
 
-                <!-- Statistik -->
+                <!-- Statistik Utama -->
                 <div class="row g-3 mb-4">
-                    <div class="col-md-4"><div class="card border-0 shadow-sm p-3 rounded-4 border-start border-success border-4"><small class="text-muted">Total Pelanggan</small><h3 class="fw-bold mb-0">${pelangganList.length}</h3></div></div>
-                    <div class="col-md-4"><div class="card border-0 shadow-sm p-3 rounded-4 border-start border-primary border-4"><small class="text-muted">Total Produk Lele</small><h3 class="fw-bold mb-0">${products.length}</h3></div></div>
-                    <div class="col-md-4"><div class="card border-0 shadow-sm p-3 rounded-4 border-start border-warning border-4"><small class="text-muted">Pesanan Masuk</small><h3 class="fw-bold mb-0">${orders.length}</h3></div></div>
+                    <div class="col-md-4">
+                        <div class="modern-card p-4 border-start border-success border-4">
+                            <div class="small text-muted">Jumlah Pelanggan</div>
+                            <h3 class="fw-bold mb-0 mt-1">${pelangganList.length}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="modern-card p-4 border-start border-primary border-4">
+                            <div class="small text-muted">Jumlah Produk Ikan Lele</div>
+                            <h3 class="fw-bold mb-0 mt-1">${state.products.length}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="modern-card p-4 border-start border-warning border-4">
+                            <div class="small text-muted">Pesanan Masuk</div>
+                            <h3 class="fw-bold mb-0 mt-1">${state.orders.length}</h3>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Kelola Produk -->
+                <!-- Form Tambah/Edit Produk & Tabel Produk -->
                 <div class="row g-4 mb-4">
                     <div class="col-lg-4">
-                        <div class="card border-0 shadow-sm rounded-4 p-4">
-                            <h5 class="fw-bold mb-3" id="formProdukTitle">Tambah Produk Ikan Lele</h5>
-                            <form onsubmit="simpanProdukAdmin(event)">
-                                <input type="hidden" id="editProdId">
-                                <div class="mb-2"><label class="form-label small fw-bold">Nama Produk</label><input type="text" id="prodNama" class="form-control" required></div>
-                                <div class="mb-2"><label class="form-label small fw-bold">Kategori</label>
-                                    <select id="prodKategori" class="form-select">
+                        <div class="modern-card p-4">
+                            <h5 class="fw-bold mb-3" id="adminProdFormTitle">Tambah Produk Ikan Lele</h5>
+                            <form onsubmit="handleSaveProduct(event)">
+                                <input type="hidden" id="adminProdId">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold">Nama Produk</label>
+                                    <input type="text" id="adminProdName" class="form-control" required placeholder="Contoh: Lele Segar Super">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold">Kategori</label>
+                                    <select id="adminProdCat" class="form-select">
                                         <option value="Lele Segar">Lele Segar</option>
                                         <option value="Olahan Beku">Olahan Beku</option>
                                         <option value="Olahan Siap Masak">Olahan Siap Masak</option>
                                         <option value="Bibit Budidaya">Bibit Budidaya</option>
                                     </select>
                                 </div>
-                                <div class="row">
-                                    <div class="col-6 mb-2"><label class="form-label small fw-bold">Harga/Kg</label><input type="number" id="prodHarga" class="form-control" required></div>
-                                    <div class="col-6 mb-2"><label class="form-label small fw-bold">Stok (Kg)</label><input type="number" step="0.5" id="prodStok" class="form-control" required></div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-bold">Harga / Kg (Rp)</label>
+                                        <input type="number" id="adminProdPrice" class="form-control" min="100" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-bold">Stok (Kg)</label>
+                                        <input type="number" id="adminProdStock" class="form-control" min="0" step="0.5" required>
+                                    </div>
                                 </div>
-                                <div class="mb-3"><label class="form-label small fw-bold">Deskripsi</label><textarea id="prodDesk" class="form-control" rows="2" required></textarea></div>
-                                <button type="submit" class="btn btn-success w-100 fw-bold">Simpan Produk</button>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold">Deskripsi</label>
+                                    <textarea id="adminProdDesc" class="form-control" rows="2" required></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-success fw-bold flex-grow-1">Simpan Produk</button>
+                                    <button type="button" class="btn btn-outline-secondary" onclick="resetAdminProductForm()">Reset</button>
+                                </div>
                             </form>
                         </div>
                     </div>
+
                     <div class="col-lg-8">
-                        <div class="card border-0 shadow-sm rounded-4 p-4">
-                            <h5 class="fw-bold mb-3">Daftar Produk & Stok</h5>
+                        <div class="modern-card p-4">
+                            <h5 class="fw-bold mb-3">Kelola Stok & Harga Produk</h5>
                             <div class="table-responsive">
                                 <table class="table align-middle mb-0">
-                                    <thead class="table-success"><tr><th>Produk</th><th>Harga/Kg</th><th>Stok</th><th>Aksi</th></tr></thead>
+                                    <thead class="table-success">
+                                        <tr>
+                                            <th>Produk</th>
+                                            <th>Harga / Kg</th>
+                                            <th>Stok</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
                                     <tbody>
-                                        ${products.map(p => `
+                                        ${state.products.map(p => `
                                             <tr>
-                                                <td><strong>${p.nama}</strong><br><small class="text-muted">${p.kategori}</small></td>
-                                                <td>${formatRupiah(p.harga)}</td>
-                                                <td><span class="badge bg-success">${p.stok} kg</span></td>
                                                 <td>
-                                                    <button onclick="editProdukAdmin(${p.id})" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
-                                                    <button onclick="hapusProdukAdmin(${p.id})" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                                    <div class="fw-bold">${escapeHtml(p.nama)}</div>
+                                                    <small class="text-muted">${escapeHtml(p.kategori)}</small>
+                                                </td>
+                                                <td class="fw-semibold text-success">${formatRupiah(p.harga)}</td>
+                                                <td><span class="badge bg-success">${Number(p.stok)} kg</span></td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-sm btn-warning me-1" onclick="editProductInAdmin(${p.id})">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-danger" onclick="deleteProductInAdmin(${p.id})">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
                                                 </td>
                                             </tr>
                                         `).join('')}
@@ -663,251 +1305,188 @@
                     </div>
                 </div>
 
-                <!-- Kelola Pesanan & Verifikasi Pembayaran -->
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <!-- Pesanan Masuk & Verifikasi Pembayaran -->
+                <div class="modern-card p-4 mb-4">
                     <h5 class="fw-bold mb-3">Pesanan Masuk & Verifikasi Pembayaran</h5>
-                    ${orders.length === 0 ? `<p class="text-muted mb-0">Belum ada pesanan masuk.</p>` : `
-                        <div class="table-responsive">
-                            <table class="table align-middle">
-                                <thead class="table-success"><tr><th>Kode</th><th>Penerima</th><th>Item & Total</th><th>Metode & Bukti</th><th>Status Bayar</th><th>Status Pesanan</th><th>Aksi</th></tr></thead>
-                                <tbody>
-                                    ${orders.map((o, idx) => `
-                                        <tr>
-                                            <td class="fw-bold text-success">${o.kode}</td>
-                                            <td>${o.penerima}<br><small class="text-muted">${o.wa}</small></td>
-                                            <td><small>${o.items}</small><br><strong>${formatRupiah(o.total)}</strong></td>
-                                            <td>${o.metode}<br><small class="text-primary">${o.buktiNama || 'COD'}</small></td>
-                                            <td><span class="badge ${o.statusBayar === 'berhasil' ? 'bg-success' : (o.statusBayar === 'ditolak' ? 'bg-danger' : 'bg-warning text-dark')}">${o.statusBayar}</span></td>
-                                            <td><span class="badge bg-primary">${o.statusPesanan}</span></td>
-                                            <td>
-                                                <button onclick="verifikasiBayar(${idx}, 'berhasil')" class="btn btn-sm btn-success mb-1">Terima</button>
-                                                <button onclick="verifikasiBayar(${idx}, 'ditolak')" class="btn btn-sm btn-danger mb-1">Tolak</button>
-                                            </td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    `}
+                    ${!state.orders.length
+                        ? `<p class="text-muted mb-0">Belum ada pesanan masuk.</p>`
+                        : `<div class="table-responsive">
+                             <table class="table align-middle mb-0">
+                                 <thead class="table-success">
+                                     <tr>
+                                         <th>Kode & Tanggal</th>
+                                         <th>Pelanggan</th>
+                                         <th>Item & Total</th>
+                                         <th>Metode & Bukti</th>
+                                         <th>Status Bayar</th>
+                                         <th>Status Pesanan</th>
+                                         <th>Verifikasi</th>
+                                     </tr>
+                                 </thead>
+                                 <tbody>
+                                     ${state.orders.map((o, idx) => `
+                                         <tr>
+                                             <td>
+                                                 <div class="fw-bold text-success">${escapeHtml(o.kode)}</div>
+                                                 <small class="text-muted">${escapeHtml(o.tanggal)}</small>
+                                             </td>
+                                             <td>
+                                                 <div class="fw-semibold">${escapeHtml(o.penerima)}</div>
+                                                 <small class="text-muted">${escapeHtml(o.wa)}</small>
+                                             </td>
+                                             <td>
+                                                 <div class="small">${escapeHtml(o.items)}</div>
+                                                 <div class="fw-bold">${formatRupiah(o.total)}</div>
+                                             </td>
+                                             <td>
+                                                 <span class="badge bg-secondary">${escapeHtml(o.metode)}</span>
+                                                 <div class="small text-primary mt-1">${escapeHtml(o.buktiNama)}</div>
+                                             </td>
+                                             <td>
+                                                 <span class="badge ${o.statusBayar === 'berhasil' ? 'bg-success' : (o.statusBayar === 'ditolak' ? 'bg-danger' : 'bg-warning text-dark')}">
+                                                     ${escapeHtml(o.statusBayar)}
+                                                 </span>
+                                             </td>
+                                             <td>
+                                                 <select class="form-select form-select-sm" onchange="updateOrderStatus(${idx}, this.value)">
+                                                     <option value="menunggu_pembayaran" ${o.statusPesanan === 'menunggu_pembayaran' ? 'selected' : ''}>menunggu_pembayaran</option>
+                                                     <option value="diproses" ${o.statusPesanan === 'diproses' ? 'selected' : ''}>diproses</option>
+                                                     <option value="dikirim" ${o.statusPesanan === 'dikirim' ? 'selected' : ''}>dikirim</option>
+                                                     <option value="selesai" ${o.statusPesanan === 'selesai' ? 'selected' : ''}>selesai</option>
+                                                     <option value="dibatalkan" ${o.statusPesanan === 'dibatalkan' ? 'selected' : ''}>dibatalkan</option>
+                                                 </select>
+                                             </td>
+                                             <td>
+                                                 <button type="button" class="btn btn-sm btn-success me-1" onclick="verifyPayment(${idx}, 'berhasil')">Berhasil</button>
+                                                 <button type="button" class="btn btn-sm btn-danger" onclick="verifyPayment(${idx}, 'ditolak')">Tolak</button>
+                                             </td>
+                                         </tr>
+                                     `).join('')}
+                                 </tbody>
+                             </table>
+                           </div>`
+                    }
                 </div>
 
                 <!-- Data Pelanggan -->
-                <div class="card border-0 shadow-sm rounded-4 p-4">
-                    <h5 class="fw-bold mb-3">Data Pelanggan Terdaftar</h5>
+                <div class="modern-card p-4">
+                    <h5 class="fw-bold mb-3">Data Pelanggan</h5>
                     <div class="table-responsive">
                         <table class="table align-middle mb-0">
-                            <thead class="table-success"><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Alamat</th></tr></thead>
+                            <thead class="table-success">
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>No. WhatsApp</th>
+                                    <th>Alamat</th>
+                                </tr>
+                            </thead>
                             <tbody>
-                                ${pelangganList.map(u => `<tr><td class="fw-bold">${u.nama}</td><td>${u.email}</td><td>${u.wa}</td><td>${u.alamat}</td></tr>`).join('')}
+                                ${pelangganList.map(u => `
+                                    <tr>
+                                        <td class="fw-bold">${escapeHtml(u.nama)}</td>
+                                        <td>${escapeHtml(u.email)}</td>
+                                        <td>${escapeHtml(u.wa)}</td>
+                                        <td>${escapeHtml(u.alamat)}</td>
+                                    </tr>
+                                `).join('')}
                             </tbody>
                         </table>
                     </div>
                 </div>
             `;
         }
-    }
 
-    // =========================================================================
-    // 5. LOGIKA AUTH, KERANJANG, CHECKOUT & ADMIN CRUD
-    // =========================================================================
-    function prosesLogin(e) {
-        e.preventDefault();
-        const email = document.getElementById('loginEmail').value.trim();
-        const pass = document.getElementById('loginPassword').value;
-        const user = users.find(u => u.email === email && u.password === pass);
-        if (user) {
-            currentUser = user;
-            saveData();
-            showToast(`Selamat datang, ${user.nama}!`);
-            showPage(user.role === 'admin' ? 'admin' : 'beranda');
-        } else {
-            showToast('Email atau password salah!', true);
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('adminProdId').value;
+            const nama = document.getElementById('adminProdName').value.trim();
+            const kategori = document.getElementById('adminProdCat').value;
+            const harga = Number(document.getElementById('adminProdPrice').value);
+            const stok = Number(document.getElementById('adminProdStock').value);
+            const deskripsi = document.getElementById('adminProdDesc').value.trim();
+
+            if (!nama || harga <= 0 || stok < 0) {
+                showToast('Pastikan data produk, harga, dan stok valid.', true);
+                return;
+            }
+
+            if (idVal) {
+                const idx = state.products.findIndex(p => p.id === Number(idVal));
+                if (idx !== -1) {
+                    state.products[idx] = { ...state.products[idx], nama, kategori, harga, stok, deskripsi };
+                    showToast('Produk berhasil diperbarui.');
+                }
+            } else {
+                state.products.unshift({
+                    id: Date.now(),
+                    nama,
+                    kategori,
+                    harga,
+                    stok,
+                    deskripsi
+                });
+                showToast('Produk baru berhasil ditambahkan.');
+            }
+
+            persistState();
+            navigateTo('admin');
         }
-    }
 
-    function prosesRegister(e) {
-        e.preventDefault();
-        const email = document.getElementById('regEmail').value.trim();
-        if (users.some(u => u.email === email)) {
-            showToast('Email sudah terdaftar!', true);
-            return;
+        function editProductInAdmin(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            document.getElementById('adminProdFormTitle').textContent = 'Edit Produk Ikan Lele';
+            document.getElementById('adminProdId').value = prod.id;
+            document.getElementById('adminProdName').value = prod.nama;
+            document.getElementById('adminProdCat').value = prod.kategori;
+            document.getElementById('adminProdPrice').value = prod.harga;
+            document.getElementById('adminProdStock').value = prod.stok;
+            document.getElementById('adminProdDesc').value = prod.deskripsi;
+            document.getElementById('adminProdName').focus();
         }
-        const newUser = {
-            id: Date.now(),
-            nama: document.getElementById('regNama').value.trim(),
-            email: email,
-            wa: document.getElementById('regWa').value.trim(),
-            alamat: document.getElementById('regAlamat').value.trim(),
-            password: document.getElementById('regPassword').value,
-            role: 'pelanggan'
-        };
-        users.push(newUser);
-        saveData();
-        showToast('Registrasi berhasil! Silakan login.');
-        showPage('login');
-    }
 
-    function logout() {
-        currentUser = null;
-        saveData();
-        showToast('Anda telah logout.');
-        showPage('beranda');
-    }
-
-    function openBeliModal(id) {
-        if (currentUser && currentUser.role === 'admin') {
-            showToast('Akun Admin tidak dapat membeli produk.', true);
-            return;
+        function resetAdminProductForm() {
+            document.getElementById('adminProdFormTitle').textContent = 'Tambah Produk Ikan Lele';
+            document.getElementById('adminProdId').value = '';
+            document.getElementById('adminProdName').value = '';
+            document.getElementById('adminProdPrice').value = '';
+            document.getElementById('adminProdStock').value = '';
+            document.getElementById('adminProdDesc').value = '';
         }
-        selectedProduct = products.find(p => p.id === id);
-        document.getElementById('modalNamaProduk').textContent = selectedProduct.nama;
-        document.getElementById('modalDeskripsi').textContent = selectedProduct.deskripsi;
-        document.getElementById('modalHargaKg').textContent = formatRupiah(selectedProduct.harga);
-        document.getElementById('modalStok').textContent = selectedProduct.stok;
-        document.getElementById('inputJumlahKg').value = 1;
-        hitungSubtotalModal();
-        new bootstrap.Modal(document.getElementById('beliModal')).show();
-    }
 
-    function hitungSubtotalModal() {
-        const kg = parseFloat(document.getElementById('inputJumlahKg').value) || 0;
-        document.getElementById('modalSubtotal').textContent = formatRupiah(kg * selectedProduct.harga);
-    }
-
-    function tambahKeKeranjang() {
-        const kg = parseFloat(document.getElementById('inputJumlahKg').value);
-        if (kg <= 0 || kg > selectedProduct.stok) {
-            showToast('Jumlah tidak valid atau melebihi stok!', true);
-            return;
+        function deleteProductInAdmin(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            persistState();
+            showToast('Produk berhasil dihapus.');
+            navigateTo('admin');
         }
-        const existing = cart.find(c => c.id === selectedProduct.id);
-        if (existing) {
-            existing.kg += kg;
-            existing.subtotal = existing.kg * existing.harga;
-        } else {
-            cart.push({ id: selectedProduct.id, nama: selectedProduct.nama, harga: selectedProduct.harga, kg: kg, subtotal: kg * selectedProduct.harga });
+
+        function verifyPayment(orderIndex, newStatus) {
+            if (!state.orders[orderIndex]) return;
+            state.orders[orderIndex].statusBayar = newStatus;
+            if (newStatus === 'berhasil' && state.orders[orderIndex].statusPesanan === 'menunggu_pembayaran') {
+                state.orders[orderIndex].statusPesanan = 'diproses';
+            } else if (newStatus === 'ditolak') {
+                state.orders[orderIndex].statusPesanan = 'dibatalkan';
+            }
+            persistState();
+            showToast(`Status pembayaran diubah menjadi: ${newStatus}`);
+            navigateTo('admin');
         }
-        saveData();
-        bootstrap.Modal.getInstance(document.getElementById('beliModal')).hide();
-        showToast('Produk berhasil ditambahkan ke keranjang!');
-    }
 
-    function hapusItemKeranjang(idx) {
-        cart.splice(idx, 1);
-        saveData();
-        showPage('keranjang');
-    }
-
-    function lanjutCheckout() {
-        if (!currentUser) {
-            showToast('Silakan login terlebih dahulu untuk checkout!', true);
-            showPage('login');
-        } else {
-            showPage('checkout');
+        function updateOrderStatus(orderIndex, newOrderStatus) {
+            if (!state.orders[orderIndex]) return;
+            state.orders[orderIndex].statusPesanan = newOrderStatus;
+            persistState();
+            showToast(`Status pesanan diubah menjadi: ${newOrderStatus}`);
         }
-    }
 
-    function toggleBuktiBayar() {
-        const m = document.getElementById('coMetode').value;
-        const box = document.getElementById('boxBukti');
-        const qris = document.getElementById('infoQris');
-        const input = document.getElementById('coBukti');
-        qris.classList.toggle('d-none', m !== 'QRIS');
-        if (m === 'COD') {
-            box.classList.add('d-none');
-            input.removeAttribute('required');
-        } else {
-            box.classList.remove('d-none');
-            input.setAttribute('required', 'required');
-        }
-    }
-
-    function prosesCheckout(e) {
-        e.preventDefault();
-        const total = cart.reduce((sum, item) => sum + item.subtotal, 0);
-        const itemsStr = cart.map(c => `${c.nama} (${c.kg} kg)`).join(', ');
-        const metode = document.getElementById('coMetode').value;
-        const buktiInput = document.getElementById('coBukti');
-        const buktiNama = (metode !== 'COD' && buktiInput.files[0]) ? buktiInput.files[0].name : null;
-
-        // Kurangi stok produk
-        cart.forEach(c => {
-            const p = products.find(prod => prod.id === c.id);
-            if (p) p.stok = Math.max(0, p.stok - c.kg);
-        });
-
-        orders.unshift({
-            userId: currentUser.id,
-            kode: 'LLK-' + Math.floor(100000 + Math.random() * 900000),
-            penerima: document.getElementById('coNama').value,
-            wa: document.getElementById('coWa').value,
-            alamat: document.getElementById('coAlamat').value,
-            items: itemsStr,
-            total: total,
-            metode: metode,
-            buktiNama: buktiNama,
-            statusBayar: 'menunggu',
-            statusPesanan: 'menunggu_pembayaran'
-        });
-
-        cart = [];
-        saveData();
-        showToast('Pesanan berhasil dibuat! Menunggu verifikasi Admin.');
-        showPage('riwayat');
-    }
-
-    function simpanProdukAdmin(e) {
-        e.preventDefault();
-        const id = document.getElementById('editProdId').value;
-        const data = {
-            id: id ? Number(id) : Date.now(),
-            nama: document.getElementById('prodNama').value,
-            kategori: document.getElementById('prodKategori').value,
-            harga: Number(document.getElementById('prodHarga').value),
-            stok: Number(document.getElementById('prodStok').value),
-            deskripsi: document.getElementById('prodDesk').value
-        };
-        if (id) {
-            const idx = products.findIndex(p => p.id === Number(id));
-            products[idx] = data;
-            showToast('Produk berhasil diperbarui!');
-        } else {
-            products.unshift(data);
-            showToast('Produk baru berhasil ditambahkan!');
-        }
-        saveData();
-        showPage('admin');
-    }
-
-    function editProdukAdmin(id) {
-        const p = products.find(prod => prod.id === id);
-        document.getElementById('formProdukTitle').textContent = 'Edit Produk Ikan Lele';
-        document.getElementById('editProdId').value = p.id;
-        document.getElementById('prodNama').value = p.nama;
-        document.getElementById('prodKategori').value = p.kategori;
-        document.getElementById('prodHarga').value = p.harga;
-        document.getElementById('prodStok').value = p.stok;
-        document.getElementById('prodDesk').value = p.deskripsi;
-    }
-
-    function hapusProdukAdmin(id) {
-        products = products.filter(p => p.id !== id);
-        saveData();
-        showToast('Produk berhasil dihapus!');
-        showPage('admin');
-    }
-
-    function verifikasiBayar(idx, status) {
-        orders[idx].statusBayar = status;
-        orders[idx].statusPesanan = status === 'berhasil' ? 'diproses' : 'dibatalkan';
-        saveData();
-        showToast('Status pembayaran diperbarui: ' + status.toUpperCase());
-        showPage('admin');
-    }
-
-    // Inisialisasi tampilan awal
-    renderNavbarActions();
-    showPage('beranda');
-</script>
+        /* =====================================================================
+           7. INISIALISASI APLIKASI
+           ===================================================================== */
+        renderNavbarActions();
+        navigateTo('beranda');
+    </script>
 </body>
 </html>
